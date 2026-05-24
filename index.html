@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayush Agarwal | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      background: linear-gradient(45deg, #00f5ff, #7c3aed);
+      filter: blur(140px);
+      opacity: 0.35;
+      top: -150px;
+      left: -100px;
+      z-index: -1;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      background: linear-gradient(45deg, #ff4ecd, #00f5ff);
+      filter: blur(130px);
+      opacity: 0.25;
+      bottom: -150px;
+      right: -100px;
+      z-index: -1;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 8%;
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(15px);
+      background: rgba(15, 23, 42, 0.7);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #00f5ff;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      transition: 0.3s ease;
+      font-weight: 500;
+    }
+
+    nav ul li a:hover {
+      color: #00f5ff;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 80px 8%;
+      gap: 70px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      max-width: 600px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 8px 18px;
+      border-radius: 50px;
+      margin-bottom: 25px;
+      color: #00f5ff;
+      font-size: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #00f5ff;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      line-height: 1.8;
+      font-size: 1rem;
+      margin-bottom: 35px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: linear-gradient(45deg, #00f5ff, #7c3aed);
+      color: white;
+      box-shadow: 0 10px 25px rgba(0,245,255,0.25);
+    }
+
+    .secondary {
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.05);
+      color: white;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .hero-card {
+      width: 350px;
+      padding: 35px;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+
+    .hero-card h3 {
+      margin-bottom: 20px;
+      color: #00f5ff;
+      font-size: 1.5rem;
+    }
+
+    .info {
+      margin-bottom: 18px;
+    }
+
+    .info small {
+      display: block;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    .info p {
+      font-size: 1rem;
+    }
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.7rem;
+      margin-bottom: 60px;
+    }
+
+    .section-title span {
+      color: #00f5ff;
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .skill-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 30px;
+      border-radius: 22px;
+      transition: 0.3s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-8px);
+      border-color: #00f5ff;
+    }
+
+    .skill-card h3 {
+      margin-bottom: 15px;
+      color: #00f5ff;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-box {
+      background: rgba(255,255,255,0.05);
+      padding: 35px;
+      border-radius: 25px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact-links {
+      margin-top: 35px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .contact-links a {
+      text-decoration: none;
+      color: white;
+      background: rgba(255,255,255,0.06);
+      padding: 15px 25px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.3s ease;
+    }
+
+    .contact-links a:hover {
+      background: linear-gradient(45deg, #00f5ff, #7c3aed);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #94a3b8;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    @media(max-width: 768px) {
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">Ayush.</div>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <div class="tag">Web Developer • AI Enthusiast</div>
+
+      <h1>Hello, I'm <span>Ayush Agarwal</span></h1>
+
+      <p>
+        A Computer Science student passionate about modern web development,
+        responsive UI design, artificial intelligence tools, and creating
+        impactful digital experiences. I enjoy building clean and functional
+        websites with modern technologies.
+      </p>
+
+      <div class="buttons">
+        <a href="#contact" class="btn primary">Contact Me</a>
+        <a href="#skills" class="btn secondary">View Skills</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3>Profile Overview</h3>
+
+      <div class="info">
+        <small>Education</small>
+        <p>B.Tech Computer Science</p>
+      </div>
+
+      <div class="info">
+        <small>Specialization</small>
+        <p>Web Development & AI Tools</p>
+      </div>
+
+      <div class="info">
+        <small>Technologies</small>
+        <p>HTML, CSS, JavaScript, React, Python</p>
+      </div>
+
+      <div class="info">
+        <small>Goal</small>
+        <p>Building innovative and user-friendly digital products</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="section-title">About <span>Me</span></h2>
+
+    <div class="about">
+      <div class="about-box">
+        <h3 style="margin-bottom:20px; color:#00f5ff;">Who I Am</h3>
+
+        <p style="line-height:1.9; color:#cbd5e1;">
+          I am a motivated and creative Computer Science student with a strong
+          interest in web technologies and AI-based applications. I continuously
+          explore modern frameworks, UI design trends, and development tools to
+          improve my technical expertise.
+        </p>
+      </div>
+
+      <div class="about-box">
+        <h3 style="margin-bottom:20px; color:#00f5ff;">What I Do</h3>
+
+        <p style="line-height:1.9; color:#cbd5e1;">
+          I build responsive websites, create frontend projects, work with APIs,
+          and experiment with AI tools to simplify workflows and improve user
+          experiences. I enjoy solving real-world problems through technology.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="section-title">My <span>Skills</span></h2>
+
+    <div class="skills">
+      <div class="skill-card">
+        <h3>Frontend</h3>
+        <p>HTML, CSS, JavaScript, React.js, Responsive Design</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Programming</h3>
+        <p>Python, SQL, Data Structures & Problem Solving</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Tools</h3>
+        <p>GitHub, VS Code, AI Tools, Prompt Engineering</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Creative Skills</h3>
+        <p>UI Design, Portfolio Design, Website Optimization</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 class="section-title">Contact <span>Me</span></h2>
+
+    <p style="max-width:700px; margin:auto; line-height:1.9; color:#cbd5e1;">
+      Interested in collaborating or discussing projects related to web development,
+      AI tools, or frontend design? Feel free to connect with me.
+    </p>
+
+    <div class="contact-links">
+      <a href="mailto:yourmail@example.com">Email</a>
+      <a href="https://github.com/" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/" target="_blank">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Ayush Agarwal • Portfolio Website
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll('section');
+
+    window.addEventListener('scroll', () => {
+      sections.forEach(section => {
+        const top = window.scrollY;
+        const offset = section.offsetTop - 200;
+
+        if(top > offset){
+          section.style.opacity = '1';
+          section.style.transform = 'translateY(0px)';
+        }
+      })
+    })
+
+    sections.forEach(section => {
+      section.style.opacity = '0';
+      section.style.transform = 'translateY(40px)';
+      section.style.transition = 'all 0.8s ease';
+    })
+
+    setTimeout(() => {
+      document.querySelector('.hero').style.opacity = '1';
+      document.querySelector('.hero').style.transform = 'translateY(0px)';
+    }, 200)
+  </script>
+
+</body>
+</html>
