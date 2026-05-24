@@ -1,324 +1,411 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ayush Agarwal | Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <style>
-
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-      scroll-behavior:smooth;
-      font-family:'Poppins',sans-serif;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Outfit', sans-serif;
     }
 
-    body{
-      background:#0f172a;
-      color:white;
-      overflow-x:hidden;
+    body {
+      background: #050816;
+      color: white;
+      overflow-x: hidden;
     }
 
-    body::before{
-      content:'';
-      position:fixed;
-      width:500px;
-      height:500px;
-      background:linear-gradient(#00f5ff,#7c3aed);
-      filter:blur(150px);
-      top:-150px;
-      left:-150px;
-      opacity:0.35;
-      z-index:-1;
+    ::selection {
+      background: #00f5ff;
+      color: black;
     }
 
-    body::after{
-      content:'';
-      position:fixed;
-      width:400px;
-      height:400px;
-      background:linear-gradient(#ff4ecd,#00f5ff);
-      filter:blur(150px);
-      bottom:-150px;
-      right:-150px;
-      opacity:0.25;
-      z-index:-1;
+    body::before {
+      content: '';
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      background: #00f5ff;
+      filter: blur(220px);
+      top: -250px;
+      left: -200px;
+      opacity: 0.18;
+      z-index: -1;
     }
 
-    nav{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      padding:22px 8%;
-      position:sticky;
-      top:0;
-      backdrop-filter:blur(15px);
-      background:rgba(15,23,42,0.7);
-      border-bottom:1px solid rgba(255,255,255,0.08);
-      z-index:1000;
+    body::after {
+      content: '';
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      background: #7c3aed;
+      filter: blur(220px);
+      bottom: -250px;
+      right: -200px;
+      opacity: 0.18;
+      z-index: -1;
     }
 
-    .logo{
-      font-size:1.8rem;
-      font-weight:700;
-      color:#00f5ff;
+    nav {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(16px);
+      background: rgba(5, 8, 22, 0.55);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    nav ul{
-      display:flex;
-      list-style:none;
-      gap:25px;
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(45deg, #00f5ff, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    nav ul li a{
-      text-decoration:none;
-      color:white;
-      transition:0.3s;
-      font-weight:500;
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 35px;
     }
 
-    nav ul li a:hover{
-      color:#00f5ff;
+    nav ul li a {
+      text-decoration: none;
+      color: #dbe4ff;
+      font-weight: 500;
+      transition: 0.3s;
+      position: relative;
     }
 
-    .hero{
-      min-height:100vh;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      gap:70px;
-      padding:80px 8%;
-      flex-wrap:wrap;
+    nav ul li a::after {
+      content: '';
+      width: 0%;
+      height: 2px;
+      background: #00f5ff;
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      transition: 0.3s;
     }
 
-    .hero-text{
-      max-width:600px;
+    nav ul li a:hover::after {
+      width: 100%;
     }
 
-    .tag{
-      display:inline-block;
-      padding:8px 18px;
-      border-radius:50px;
-      background:rgba(255,255,255,0.06);
-      border:1px solid rgba(255,255,255,0.08);
-      margin-bottom:25px;
-      color:#00f5ff;
-      font-size:0.9rem;
+    nav ul li a:hover {
+      color: white;
     }
 
-    .hero h1{
-      font-size:4rem;
-      line-height:1.1;
-      margin-bottom:20px;
+    .hero {
+      min-height: 100vh;
+      padding: 130px 8% 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 70px;
     }
 
-    .hero h1 span{
-      color:#00f5ff;
+    .hero-text {
+      flex: 1;
+      min-width: 320px;
     }
 
-    .hero p{
-      color:#cbd5e1;
-      line-height:1.9;
-      margin-bottom:35px;
+    .hero-text .badge {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 25px;
+      color: #00f5ff;
+      font-size: 0.9rem;
+      backdrop-filter: blur(10px);
     }
 
-    .buttons{
-      display:flex;
-      gap:18px;
-      flex-wrap:wrap;
+    .hero-text h1 {
+      font-size: 5rem;
+      line-height: 1.1;
+      margin-bottom: 25px;
+      font-weight: 800;
     }
 
-    .btn{
-      padding:14px 28px;
-      border-radius:12px;
-      text-decoration:none;
-      font-weight:600;
-      transition:0.3s;
+    .hero-text h1 span {
+      background: linear-gradient(45deg, #00f5ff, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .primary{
-      background:linear-gradient(45deg,#00f5ff,#7c3aed);
-      color:white;
-      box-shadow:0 10px 25px rgba(0,245,255,0.25);
+    .hero-text p {
+      color: #b8c0d9;
+      line-height: 1.9;
+      max-width: 700px;
+      margin-bottom: 35px;
+      font-size: 1.05rem;
     }
 
-    .secondary{
-      border:1px solid rgba(255,255,255,0.1);
-      background:rgba(255,255,255,0.05);
-      color:white;
+    .hero-buttons {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
     }
 
-    .btn:hover{
-      transform:translateY(-3px);
+    .btn {
+      padding: 15px 30px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .hero-card{
-      width:350px;
-      padding:35px;
-      border-radius:30px;
-      background:rgba(255,255,255,0.06);
-      border:1px solid rgba(255,255,255,0.08);
-      backdrop-filter:blur(12px);
-      box-shadow:0 10px 40px rgba(0,0,0,0.3);
+    .btn-primary {
+      background: linear-gradient(45deg, #00f5ff, #7c3aed);
+      color: white;
+      box-shadow: 0 15px 35px rgba(0, 245, 255, 0.25);
     }
 
-    .hero-card h3{
-      margin-bottom:20px;
-      color:#00f5ff;
-      font-size:1.5rem;
+    .btn-secondary {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      color: white;
+      backdrop-filter: blur(12px);
     }
 
-    .info{
-      margin-bottom:18px;
+    .btn:hover {
+      transform: translateY(-4px);
     }
 
-    .info small{
-      display:block;
-      color:#94a3b8;
-      margin-bottom:5px;
+    .hero-card {
+      width: 380px;
+      padding: 40px;
+      border-radius: 35px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
     }
 
-    section{
-      padding:100px 8%;
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: #00f5ff;
+      filter: blur(120px);
+      top: -60px;
+      right: -60px;
+      opacity: 0.35;
     }
 
-    .section-title{
-      text-align:center;
-      font-size:2.7rem;
-      margin-bottom:60px;
+    .hero-card h3 {
+      margin-bottom: 25px;
+      font-size: 1.6rem;
+      color: #00f5ff;
     }
 
-    .section-title span{
-      color:#00f5ff;
+    .info {
+      margin-bottom: 22px;
     }
 
-    .about{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-      gap:35px;
+    .info small {
+      display: block;
+      color: #8da2d0;
+      margin-bottom: 6px;
     }
 
-    .about-box{
-      background:rgba(255,255,255,0.05);
-      border:1px solid rgba(255,255,255,0.08);
-      padding:35px;
-      border-radius:25px;
+    .info p {
+      font-size: 1rem;
+      color: white;
     }
 
-    .about-box h3{
-      margin-bottom:20px;
-      color:#00f5ff;
+    section {
+      padding: 110px 8%;
     }
 
-    .about-box p{
-      color:#cbd5e1;
-      line-height:1.9;
+    .section-title {
+      text-align: center;
+      font-size: 3rem;
+      margin-bottom: 70px;
+      font-weight: 800;
     }
 
-    .skills{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-      gap:25px;
+    .section-title span {
+      background: linear-gradient(45deg, #00f5ff, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .skill-card{
-      background:rgba(255,255,255,0.05);
-      border:1px solid rgba(255,255,255,0.08);
-      padding:30px;
-      border-radius:22px;
-      transition:0.3s;
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 35px;
     }
 
-    .skill-card:hover{
-      transform:translateY(-8px);
-      border-color:#00f5ff;
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 35px;
+      border-radius: 30px;
+      backdrop-filter: blur(18px);
+      transition: 0.3s;
     }
 
-    .skill-card h3{
-      color:#00f5ff;
-      margin-bottom:15px;
+    .glass-card:hover {
+      transform: translateY(-8px);
+      border-color: #00f5ff;
     }
 
-    .contact{
-      text-align:center;
+    .glass-card h3 {
+      margin-bottom: 20px;
+      color: #00f5ff;
+      font-size: 1.4rem;
     }
 
-    .contact p{
-      color:#cbd5e1;
-      max-width:700px;
-      margin:auto;
-      line-height:1.9;
+    .glass-card p {
+      color: #c6d0ea;
+      line-height: 1.9;
     }
 
-    .contact-links{
-      margin-top:40px;
-      display:flex;
-      justify-content:center;
-      gap:20px;
-      flex-wrap:wrap;
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
     }
 
-    .contact-links a{
-      text-decoration:none;
-      color:white;
-      background:rgba(255,255,255,0.06);
-      border:1px solid rgba(255,255,255,0.08);
-      padding:15px 25px;
-      border-radius:14px;
-      transition:0.3s;
-      display:flex;
-      align-items:center;
-      gap:10px;
+    .skill-card {
+      padding: 35px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
     }
 
-    .contact-links a:hover{
-      background:linear-gradient(45deg,#00f5ff,#7c3aed);
-      transform:translateY(-4px);
+    .skill-card:hover {
+      transform: translateY(-10px);
+      border-color: #00f5ff;
     }
 
-    footer{
-      text-align:center;
-      padding:30px;
-      color:#94a3b8;
-      border-top:1px solid rgba(255,255,255,0.08);
+    .skill-card i {
+      font-size: 2rem;
+      margin-bottom: 18px;
+      color: #00f5ff;
     }
 
-    @media(max-width:768px){
+    .skill-card h3 {
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+    }
 
-      nav{
-        flex-direction:column;
-        gap:15px;
+    .skill-card p {
+      color: #c6d0ea;
+      line-height: 1.8;
+    }
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact p {
+      max-width: 720px;
+      margin: auto;
+      color: #c6d0ea;
+      line-height: 1.9;
+    }
+
+    .contact-links {
+      margin-top: 45px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .contact-links a {
+      text-decoration: none;
+      color: white;
+      padding: 16px 26px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: 0.3s;
+      backdrop-filter: blur(12px);
+    }
+
+    .contact-links a:hover {
+      background: linear-gradient(45deg, #00f5ff, #7c3aed);
+      transform: translateY(-5px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 35px;
+      color: #91a1c7;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.95rem;
+    }
+
+    @media(max-width:900px) {
+
+      .hero {
+        text-align: center;
+        justify-content: center;
       }
 
-      nav ul{
-        flex-wrap:wrap;
-        justify-content:center;
+      .hero-buttons {
+        justify-content: center;
       }
 
-      .hero h1{
-        font-size:2.8rem;
+      .hero-text h1 {
+        font-size: 3.4rem;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
       }
 
     }
-
   </style>
-
 </head>
 
 <body>
 
   <nav>
-
     <div class="logo">Ayush.</div>
 
     <ul>
@@ -327,28 +414,36 @@
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-
   </nav>
 
   <section class="hero" id="home">
 
     <div class="hero-text">
 
-      <div class="tag">
-        Web Developer • AI Enthusiast
+      <div class="badge">
+        🚀 Web Developer • AI Enthusiast
       </div>
 
       <h1>
-        Hello, I'm <span>Ayush Agarwal</span>
+        Crafting Modern <span>Digital Experiences</span>
       </h1>
 
       <p>
-        A passionate Computer Science student and aspiring Web Developer with strong interest in AI tools, frontend development, and modern web technologies. I enjoy creating responsive and visually appealing websites while continuously learning new technologies and improving problem-solving skills.
+        Hi, I'm Ayush Agarwal — a passionate Computer Science student focused on frontend development, AI tools, and modern web technologies. I love creating visually impressive and responsive websites with clean user experiences and modern UI aesthetics.
       </p>
 
-      <div class="buttons">
-        <a href="#contact" class="btn primary">Contact Me</a>
-        <a href="#skills" class="btn secondary">View Skills</a>
+      <div class="hero-buttons">
+
+        <a href="#contact" class="btn btn-primary">
+          <i class="fa-solid fa-paper-plane"></i>
+          Contact Me
+        </a>
+
+        <a href="#skills" class="btn btn-secondary">
+          <i class="fa-solid fa-code"></i>
+          Explore Skills
+        </a>
+
       </div>
 
     </div>
@@ -359,7 +454,7 @@
 
       <div class="info">
         <small>Education</small>
-        <p>B.Tech CSE Student | Web Developer</p>
+        <p>B.Tech CSE Student</p>
       </div>
 
       <div class="info">
@@ -374,7 +469,7 @@
 
       <div class="info">
         <small>Goal</small>
-        <p>Building modern and user-friendly digital experiences</p>
+        <p>Building professional and user-friendly web experiences</p>
       </div>
 
     </div>
@@ -387,24 +482,24 @@
       About <span>Me</span>
     </h2>
 
-    <div class="about">
+    <div class="about-grid">
 
-      <div class="about-box">
+      <div class="glass-card">
 
         <h3>Who I Am</h3>
 
         <p>
-          I am a motivated and creative Computer Science student with a strong interest in web technologies and AI-based applications. I continuously explore modern frameworks, UI design trends, and development tools to improve my technical expertise.
+          I am a motivated Computer Science student passionate about web technologies, AI tools, and creative frontend design. I continuously learn modern frameworks and development tools to improve my technical expertise and build impactful projects.
         </p>
 
       </div>
 
-      <div class="about-box">
+      <div class="glass-card">
 
         <h3>What I Do</h3>
 
         <p>
-          I build responsive websites, create frontend projects, work with APIs, and experiment with AI tools to simplify workflows and improve user experiences. I enjoy solving real-world problems through technology.
+          I create responsive websites, design engaging user interfaces, work with frontend technologies, and explore AI-powered workflows to simplify digital experiences and improve productivity.
         </p>
 
       </div>
@@ -419,26 +514,30 @@
       My <span>Skills</span>
     </h2>
 
-    <div class="skills">
+    <div class="skills-grid">
 
       <div class="skill-card">
-        <h3><i class="fa-solid fa-code"></i> Frontend</h3>
-        <p>HTML, CSS, JavaScript, React.js, Responsive Design</p>
+        <i class="fa-solid fa-code"></i>
+        <h3>Frontend Development</h3>
+        <p>HTML, CSS, JavaScript, React.js, Responsive Web Design</p>
       </div>
 
       <div class="skill-card">
-        <h3><i class="fa-solid fa-laptop-code"></i> Programming</h3>
+        <i class="fa-solid fa-laptop-code"></i>
+        <h3>Programming</h3>
         <p>Python, SQL, Data Structures & Problem Solving</p>
       </div>
 
       <div class="skill-card">
-        <h3><i class="fa-solid fa-toolbox"></i> Tools</h3>
-        <p>GitHub, VS Code, AI Tools, Prompt Engineering</p>
+        <i class="fa-solid fa-brain"></i>
+        <h3>AI & Tools</h3>
+        <p>AI Tools, Prompt Engineering, GitHub, VS Code</p>
       </div>
 
       <div class="skill-card">
-        <h3><i class="fa-solid fa-palette"></i> Creative Skills</h3>
-        <p>UI Design, Portfolio Design, Website Optimization</p>
+        <i class="fa-solid fa-palette"></i>
+        <h3>Creative Design</h3>
+        <p>Modern UI Design, Portfolio Design, Website Optimization</p>
       </div>
 
     </div>
@@ -452,7 +551,7 @@
     </h2>
 
     <p>
-      Interested in collaborating or discussing projects related to web development, AI tools, or frontend design? Feel free to connect with me.
+      Interested in collaborating on projects related to web development, frontend design, or AI tools? Feel free to connect with me.
     </p>
 
     <div class="contact-links">
@@ -482,8 +581,9 @@
   </section>
 
   <footer>
-    © 2026 Ayush Agarwal • Portfolio Website
+    © 2026 Ayush Agarwal • Designed & Developed with ❤️
   </footer>
 
 </body>
+
 </html>
